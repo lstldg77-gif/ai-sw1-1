@@ -1,106 +1,120 @@
-# AI 학습자 포트폴리오
+# LEE DONG HEE | AI 학습자 포트폴리오
 
-순수 HTML, CSS, JavaScript로 만든 반응형 자기소개 페이지입니다. GitHub 저장소를 API로 가져오고, 사용자의 이벤트에 따라 화면이 바뀌는 과정을 연습합니다.
+순수 HTML, CSS, JavaScript로 만든 반응형 자기소개 사이트입니다. DOM과 이벤트, 비동기 API 요청, 상태에 따른 화면 변경을 직접 구현했습니다.
 
-- 저장소 URL: 아직 생성하지 않음
-- 배포 URL: 아직 배포하지 않음
-- 사용 기술: HTML5, CSS3, JavaScript ES6+, GitHub REST API
-- 외부 리소스: Google Fonts, Unsplash 배경 사진. 인터넷 연결이 없으면 기본 글꼴과 배경색이 사용됩니다.
+## 제출 및 실행
 
-과제 목표를 단계별로 공부하고 설명을 연습하려면 [웹 기초 학습 자료](STUDY-GUIDE.md)를 참고하세요.
+- GitHub 저장소: https://github.com/lstldg77-gif/ai-sw1-1
+- 실행 파일: [index.html](index.html). GitHub에서는 이 링크가 소스 파일을 보여주므로 아래 방법으로 로컬 서버에서 실행합니다.
+- 배포 URL: **미배포**. GitHub Pages 설정이 완료되면 `https://lstldg77-gif.github.io/ai-sw1-1/`에서 접속할 수 있습니다. 2026-12-09 확인 당시 해당 주소는 404였습니다.
+- 실제 결과 요약: [RESULTS.md](RESULTS.md)
+- 사용 기술: HTML5, CSS3, JavaScript ES6+, GitHub REST API, Formspree
+- 외부 라이브러리: 없음. Google Fonts와 Unsplash 이미지는 네트워크 리소스로 사용합니다.
 
-## 1단계: 실행과 개인화
+### 로컬 실행
 
-1. VS Code에서 `portfolio-mission` 폴더를 엽니다.
-2. `js/main.js` 맨 위의 `profile`에서 이름, 소개와 `githubUsername`을 본인 정보로 바꿉니다. 아이디에는 주소 전체가 아닌 GitHub 사용자 이름만 넣습니다.
-3. 저장 후 `index.html`을 Chrome으로 열거나, VS Code의 Live Server 확장을 설치하고 `index.html`에서 **Open with Live Server**를 선택합니다.
-4. GitHub 아이디를 입력하면 공개 저장소 최대 6개가 최근 업데이트순으로 표시되고 GitHub 프로필 사진을 사용합니다. 아이디가 비어 있으면 설정 안내가 나타납니다. 직접 찍은 사진을 사용하려면 `images/`에 사진을 넣고 HTML의 이미지 경로와 대체 텍스트를 수정한 뒤, `js/main.js`에서 GitHub 프로필 이미지를 설정하는 부분을 제거하세요.
-5. `index.html`의 Skills 목록과 페이지 제목도 본인의 실제 내용으로 바꿉니다.
+1. 저장소를 내려받거나 복제하고, VS Code에서 프로젝트 폴더를 엽니다.
+2. VS Code의 **Live Server** 확장을 설치한 뒤 `index.html`을 마우스 오른쪽 버튼으로 클릭하고 **Open with Live Server**를 선택합니다.
+3. Chrome에서 열린 주소로 접속합니다. 인터넷 연결이 있어야 GitHub 프로젝트 조회와 Formspree 메시지 전송을 확인할 수 있습니다.
 
-```js
-const profile = {
-  name: '홍길동',
-  headline: 'AI와 웹을 배우는 학습자입니다.',
-  intro: '만들면서 배우는 것을 좋아합니다.',
-  bio: '나만의 소개를 작성해 주세요.',
-  githubUsername: '본인-github-아이디'
-};
-```
-
-## 2단계: HTML 구조 이해하기
-
-`index.html`을 열고 `header`, `nav`, `main`, `section`, `article`, `footer`를 찾아보세요. 태그의 의미가 구조를 설명하므로 보조 기술과 검색 엔진이 페이지를 이해하는 데 도움이 됩니다. 각 섹션의 `id`는 메뉴의 `href`와 연결됩니다. 폼의 `label for`와 입력 요소의 `id`도 서로 연결됩니다.
-
-## 3단계: CSS와 반응형 이해하기
-
-`css/style.css`의 `:root` 변수는 기본 색상, 글꼴, 간격을 정의하고 `[data-theme="dark"]`는 다크 모드 값을 덮어씁니다. 기본 스타일은 모바일 기준이며 768px과 1024px에서 레이아웃을 확장합니다. 한 방향으로 정렬하는 헤더에는 Flexbox를, 여러 열을 자동으로 배치하는 프로젝트 카드에는 Grid의 `auto-fit`과 `minmax`를 사용합니다. 개발자 도구의 기기 모드로 너비를 바꿔 확인해 보세요.
-
-## 4단계: 이벤트 → 상태 → 화면
-
-`js/main.js`에서 아래 흐름을 따라가 보세요. `querySelector`와 `querySelectorAll`로 요소를 선택하고, `addEventListener`로 이벤트를 연결합니다.
-
-1. **테마**: 클릭 → `theme` 변경 → `renderTheme()`이 `data-theme`과 버튼을 갱신 → `localStorage`에 저장.
-2. **메뉴**: 클릭 → `classList.toggle('active')` → 메뉴 표시 여부와 `aria-expanded` 갱신. 메뉴 링크를 선택하면 닫힙니다.
-3. **스크롤**: `scroll` 이벤트 → 60px 이상이면 헤더 배경 변경, 300px 이상이면 맨 위 버튼 표시. 버튼을 누르면 부드럽게 맨 위로 이동합니다. 섹션 링크도 CSS로 부드럽게 스크롤합니다.
-4. **등장 효과**: `IntersectionObserver`의 threshold는 0.2입니다. 사용자가 움직임 최소화를 선호하거나 브라우저가 지원하지 않으면 콘텐츠를 바로 표시합니다.
-5. **폼**: `submit`에서 `preventDefault()`로 새로고침 방지 → 필수값과 이메일 검사 → 유효하면 `fetch`로 Formspree에 전송합니다. 전송 중 중복 제출을 막고, 성공 또는 실패 메시지를 표시합니다. 실패하면 입력 내용은 유지됩니다. Formspree에서 수신 이메일 설정과 인증이 완료되어야 이메일을 받을 수 있습니다.
-
-## 5단계: GitHub API와 비동기
-
-`loadProjects()`는 `fetch`와 `async/await`로 `https://api.github.com/users/{아이디}/repos`를 호출합니다. `projectState`를 로딩, 성공, 빈 목록, 오류로 바꾼 뒤 `renderProjects()`로 화면에 반영합니다. 403을 포함한 오류에는 재시도 버튼이 표시됩니다. 비인증 요청은 일반적으로 시간당 60회로 제한되므로 반복 새로고침을 피하세요.
-
-카드 생성에 `map`과 템플릿 리터럴, 저장소 정보 추출에 객체 구조분해, 요소 순회에 `forEach`를 사용합니다. 외부 데이터는 HTML로 삽입하기 전에 이스케이프합니다.
-
-### 보너스: 언어별 프로젝트 필터
-
-1. `renderProjectFilters()`가 가져온 저장소의 언어를 모아 중복을 제거하고 **전체**와 언어별 버튼을 만듭니다. 언어 정보가 없는 저장소는 전체 보기에서 확인할 수 있습니다.
-2. 버튼을 클릭하면 `selectedLanguage` 상태가 바뀌고, `aria-pressed`로 선택된 버튼이 표시됩니다.
-3. `renderProjects()`에서 `repositories.filter()`로 선택한 언어의 저장소만 골라 카드로 렌더링합니다. 전체 버튼은 모든 저장소를 다시 보여줍니다.
-4. 필터링은 이미 가져온 최근 저장소 최대 6개에 적용되며, 버튼을 누를 때마다 API를 다시 호출하지 않습니다.
-
-## 6단계: 직접 확인하기
-
-- 모바일에서 메뉴 열기/닫기와 메뉴 선택 후 이동을 확인합니다.
-- 다크 모드 전환 후 새로고침해 설정이 유지되는지 확인합니다.
-- 빈 폼, 잘못된 이메일, 올바른 입력을 각각 제출해 봅니다.
-- 올바른 GitHub 아이디, 저장소 없는 계정, 잘못된 아이디로 성공/빈 상태/오류 및 재시도를 확인합니다. 개발자 도구 Network에서 오프라인을 설정해 오류를 확인할 수도 있습니다.
-- 데스크톱, 모바일, 다크 모드 화면을 캡처해 `images/`에 저장하고 아래에 추가합니다.
-
-### 스크린샷
-
-아직 캡처하지 않았습니다. 본인 정보 설정 후 `images/desktop.png`, `images/mobile.png`, `images/dark.png`로 저장하고 다음의 주석을 해제하세요.
-
-<!--
-![데스크톱 화면](images/desktop.png)
-![모바일 화면](images/mobile.png)
-![다크 모드 화면](images/dark.png)
--->
-
-## 7단계: GitHub Pages 배포
-
-1. GitHub에서 새 공개 저장소를 만들고, VS Code 터미널에서 프로젝트 폴더로 이동합니다. 아직 Git 사용자 설정이 없다면 `git config --global user.name "이름"`과 `git config --global user.email "이메일"`을 먼저 설정합니다.
-2. 아래 명령에서 주소를 본인의 저장소 주소로 바꿔 실행합니다. 저장소가 이미 Git으로 관리 중이라면 `git init`은 생략하세요.
+Live Server 대신 Python이 설치되어 있다면 프로젝트 폴더의 터미널에서 다음 명령을 실행하고 `http://localhost:8000/`으로 접속합니다.
 
 ```powershell
-git init
-git add .
-git commit -m "Create portfolio"
-git branch -M main
-git remote add origin https://github.com/본인아이디/저장소이름.git
-git push -u origin main
+python -m http.server 8000
 ```
 
-3. GitHub 저장소의 **Settings → Pages → Build and deployment**에서 **Deploy from a branch**, `main`, `/ (root)`를 선택하고 저장합니다.
-4. 배포가 완료되면 Pages 설정에 표시되는 URL을 열어 모든 기능을 확인합니다. 일반적으로 주소는 `https://본인아이디.github.io/저장소이름/`입니다. 계정 전용 저장소는 주소가 다를 수 있습니다.
-5. 이 README의 저장소 URL과 배포 URL을 실제 주소로 바꾸고, 스크린샷을 포함해 다시 커밋하고 푸시합니다.
+## 구현 기능
+
+| 구분 | 구현 내용 |
+| --- | --- |
+| 페이지 구성 | Hero, About, Skills, Projects, Contact, Footer 및 섹션 이동 링크 |
+| 반응형 | 모바일 우선 CSS, 768px 및 1024px 브레이크포인트, 모바일 메뉴 |
+| 테마 | 다크 모드 전환과 `localStorage` 저장 및 새로고침 후 복원 |
+| 스크롤 | 부드러운 이동, 60px에서 헤더 스타일 변경, 300px에서 맨 위 버튼 표시 |
+| 등장 효과 | `IntersectionObserver` 임계값 0.2. 움직임 최소화 설정이나 미지원 시 콘텐츠를 바로 표시 |
+| 프로젝트 | GitHub API에서 `lstldg77-gif`의 최근 공개 저장소 최대 6개를 가져와 카드로 표시 |
+| 보너스 | 가져온 저장소를 `filter()`로 언어별 필터링. 선택 시 API 재요청 없음 |
+| 문의 | 이름·이메일·메시지 검증 후 Formspree에 실제 전송, 진행·성공·실패 상태 표시 |
+
+문의 폼은 입력자의 이메일로 자동 회신을 보내는 기능이 아니라, Formspree를 통해 사이트 운영자에게 알림을 보내는 기능입니다. 전송 성공 문구는 Formspree의 요청 수락을 뜻하며, 메일함 도착까지 보장하지는 않습니다. Formspree 수신 주소와 알림은 서비스 계정에서 관리합니다.
+
+## 실제 실행 및 확인 결과
+
+2026-12-09 로컬 서버와 Chrome 계열 브라우저에서 확인했습니다.
+
+1. **GitHub API 실제 조회:** `lstldg77-gif`의 저장소 6개가 카드로 나타났고, 당시 CSS·HTML·Python 언어 필터가 생성되었습니다. 저장소와 언어는 계정의 공개 데이터 변경에 따라 달라집니다.
+2. **문의 실제 전송:** 사용자가 폼을 제출한 뒤 Formspree의 Submissions에서 실제 제출 3건을 확인했습니다. 사용자가 공유한 Gmail 화면에서 Formspree 알림 이메일 수신도 확인했습니다. 개인정보 보호를 위해 메시지 내용과 이메일 수신 화면은 공개하지 않습니다.
+3. **문의 상태 검증:** 빈 입력 차단, 성공 시 입력 초기화, 실패 시 입력 보존과 재시도 가능 상태는 브라우저에서 응답을 모의해 확인했습니다. 이 항목은 실제 이메일 발송 검증과 별개입니다.
+4. **API 예외 상태:** 빈 목록 및 403 오류와 재시도는 브라우저 모의 응답으로 확인했습니다. 비인증 GitHub API 요청은 일반적으로 시간당 60회로 제한됩니다.
+
+### 실행 화면
+
+**데스크톱**
+
+![데스크톱 실행 화면](images/desktop-current.png)
+
+**모바일**
+
+![모바일 실행 화면](images/mobile-current.png)
+
+**다크 모드**
+
+![다크 모드 실행 화면](images/dark-current.png)
+
+## 평가자가 직접 확인하는 순서
+
+1. 위 로컬 실행 절차를 따라 사이트를 열고 소개·기술·프로젝트·연락 섹션으로 이동합니다.
+2. 프로젝트 카드와 언어 버튼을 확인하고, 특정 언어와 **전체**를 번갈아 선택합니다.
+3. 다크 모드를 켠 뒤 새로고침하여 설정 유지 여부를 확인합니다.
+4. 브라우저 너비를 줄여 모바일 메뉴를 열고 닫아 봅니다.
+5. 빈 폼과 잘못된 이메일을 제출하여 필드별 오류를 확인합니다. 올바른 입력을 제출하면 실제 운영자에게 메시지가 전송됩니다.
+6. API 오류는 개발자 도구의 Network를 오프라인으로 바꾸고 새로고침하면 확인할 수 있습니다. 테스트 후 다시 온라인으로 전환합니다.
+
+## 핵심 개념 브리핑
+
+### 시맨틱 HTML과 접근성
+
+`header`와 `nav`는 머리글과 탐색 메뉴, `main`은 핵심 내용, `section`은 주제별 영역, `article`은 개별 기술·프로젝트, `footer`는 하단 정보를 나타냅니다. 콘텐츠의 역할을 드러내 코드와 보조 기술이 구조를 이해하기 쉽습니다. 이미지에 `alt`를 제공하고, 폼의 `label for`와 입력 요소의 `id`를 연결했습니다.
+
+### Flexbox와 Grid
+
+Flexbox는 주로 한 방향의 항목 정렬에 적합하여 헤더에 사용했습니다. Grid는 행과 열의 카드 배치에 적합하여 프로젝트 목록에 사용했습니다. `auto-fit`과 `minmax()`로 화면 폭에 따라 열 수가 달라집니다.
+
+### DOM과 이벤트
+
+`querySelector()`로 요소를 선택하고 `addEventListener()`로 클릭·입력·제출·스크롤 이벤트를 연결합니다. `textContent`, `innerHTML`, `classList`와 속성 변경으로 DOM을 갱신합니다. 폼의 `preventDefault()`는 기본 제출에 따른 페이지 이동을 막습니다.
+
+### ES6+와 배열
+
+화살표 함수는 이벤트 및 배열 처리 함수를 표현합니다. 구조분해 할당으로 저장소 객체에서 필요한 속성을 꺼냅니다. `filter()`는 선택한 언어의 저장소만 고르고 `map()`은 각 저장소를 카드 HTML로 변환합니다. 외부 데이터는 HTML 삽입 전 이스케이프합니다.
+
+### 비동기와 상태
+
+`fetch`와 `async/await`로 GitHub API를 호출합니다. 요청 전 `loading`, 데이터가 있으면 `success`, 없으면 `empty`, 실패하면 `error` 상태를 설정하고 `renderProjects()`로 표시합니다. HTTP 403 등을 `response.ok`로 확인하고 `try/catch`로 처리하며, 오류 시 재시도 버튼이 나타납니다.
+
+### 이벤트 → 상태 → 화면
+
+1. **테마:** 버튼 클릭 → `theme` 변경 → `data-theme`과 버튼 갱신 → `localStorage` 저장.
+2. **필터:** 언어 버튼 클릭 → `selectedLanguage` 변경 → `filter()` 결과를 카드로 렌더링.
+3. **문의:** 제출 → 유효성 검사 → 전송 중 상태 → Formspree 응답에 따라 성공 또는 실패 표시.
+
+상태 변경 후 렌더링 함수를 직접 호출한다는 점이 React 학습 전 상태와 화면의 관계를 이해하는 데 도움이 됩니다.
+
+## GitHub Pages 배포 방법
+
+저장소 소유자가 GitHub에 로그인한 뒤 **Settings → Pages → Build and deployment → Deploy from a branch**에서 `main`과 `/ (root)`를 선택하고 저장합니다. 배포가 완료되면 Pages 설정에 표시되는 URL로 접속해 API, 필터, 테마와 메시지 전송을 다시 확인합니다. GitHub Pages 설정은 계정 권한이 필요합니다.
 
 ## 파일 구조
 
 ```text
 portfolio-mission/
-├── index.html
-├── css/style.css
-├── js/main.js
-├── images/profile-placeholder.svg
-└── README.md
+├── index.html                 # 실행 페이지
+├── css/style.css              # 레이아웃, 반응형, 테마
+├── js/main.js                 # 이벤트, 상태, API, 폼 전송
+├── images/                    # 프로필 이미지와 실행 화면
+├── README.md                  # 평가용 프로젝트 설명
+├── RESULTS.md                 # 실제 실행 결과 요약
+└── STUDY-GUIDE.md             # 개념 학습 자료
 ```
+
+상세 학습은 [STUDY-GUIDE.md](STUDY-GUIDE.md)를 참고할 수 있지만, 프로젝트 설명과 실행·검증에 필요한 내용은 이 README에 포함했습니다.

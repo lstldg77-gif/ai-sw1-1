@@ -3,7 +3,7 @@ const profile = {
   headline: 'AI를 배우고, 아이디어를 직접 만드는 학습자입니다.',
   intro: '호기심에서 시작해, 작은 결과물을 만들며 배우고 있습니다.',
   bio: 'AI와 웹 기술을 함께 공부하며 배운 내용을 직접 구현하고 기록합니다. 아직 배워가는 중이지만, 꾸준히 질문하고 시도하며 성장하는 과정을 소중하게 생각합니다.',
-  githubUsername: ''
+  githubUsername: 'lstldg77-gif'
 };
 
 const root = document.documentElement;
