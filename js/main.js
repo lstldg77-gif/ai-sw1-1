@@ -33,13 +33,6 @@ if (username) {
   document.querySelector('#footer-github-link').href = githubUrl;
   githubLink.href = githubUrl;
   githubLink.hidden = false;
-  const image = document.querySelector('#profile-image');
-  image.addEventListener('error', () => {
-    image.src = 'images/profile-placeholder.svg';
-    image.alt = '프로필 사진을 위한 사람 모양의 일러스트';
-  }, { once: true });
-  image.src = `https://github.com/${encodeURIComponent(username)}.png`;
-  image.alt = `${profile.name}의 GitHub 프로필 사진`;
 }
 
 let theme = 'light';
