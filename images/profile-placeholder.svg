@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">프로필 사진 자리 표시 이미지</title>
+  <rect width="240" height="240" fill="#dfe9dc"/>
+  <circle cx="120" cy="87" r="39" fill="#90aa91"/>
+  <path d="M43 240c5-58 33-92 77-92s72 34 77 92" fill="#90aa91"/>
+  <path d="M20 20h30M20 20v30M220 190v30h-30" fill="none" stroke="#66846a" stroke-width="2"/>
+</svg>
