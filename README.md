@@ -6,7 +6,7 @@
 
 - GitHub 저장소: https://github.com/lstldg77-gif/ai-sw1-1
 - 실행 파일: [index.html](index.html). GitHub에서는 이 링크가 소스 파일을 보여주므로 아래 방법으로 로컬 서버에서 실행합니다.
-- 배포 URL: **미배포**. GitHub Pages 설정이 완료되면 `https://lstldg77-gif.github.io/ai-sw1-1/`에서 접속할 수 있습니다. 2026-12-09 확인 당시 해당 주소는 404였습니다.
+- 배포 URL: https://lstldg77-gif.github.io/ai-sw1-1/ (GitHub Pages `main` 브랜치에서 배포 진행 중)
 - 실제 결과 요약: [RESULTS.md](RESULTS.md)
 - 사용 기술: HTML5, CSS3, JavaScript ES6+, GitHub REST API, Formspree
 - 외부 라이브러리: 없음. Google Fonts와 Unsplash 이미지는 네트워크 리소스로 사용합니다.
