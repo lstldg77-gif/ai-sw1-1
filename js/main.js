@@ -1,5 +1,5 @@
 const profile = {
-  name: '당신의 이름',
+  name: 'LEE DONG HEE',
   headline: 'AI를 배우고, 아이디어를 직접 만드는 학습자입니다.',
   intro: '호기심에서 시작해, 작은 결과물을 만들며 배우고 있습니다.',
   bio: 'AI와 웹 기술을 함께 공부하며 배운 내용을 직접 구현하고 기록합니다. 아직 배워가는 중이지만, 꾸준히 질문하고 시도하며 성장하는 과정을 소중하게 생각합니다.',
@@ -19,6 +19,7 @@ const retryButton = document.querySelector('#retry-button');
 const githubLink = document.querySelector('#projects-github-link');
 const form = document.querySelector('#contact-form');
 const formFeedback = document.querySelector('#form-feedback');
+const submitButton = form.querySelector('button[type="submit"]');
 const fields = [...form.querySelectorAll('input, textarea')];
 
 document.querySelectorAll('[data-profile]').forEach((element) => {
@@ -204,17 +205,36 @@ fields.forEach((field) => {
     if (submitted || field.getAttribute('aria-invalid') === 'true') validateField(field);
   });
 });
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submitButton.disabled) return;
   submitted = true;
   const results = fields.map(validateField);
-  if (results.every(Boolean)) {
-    formFeedback.textContent = '입력 내용을 확인했습니다. 이 양식은 실제 메시지를 전송하지 않습니다.';
+  if (!results.every(Boolean)) {
+    formFeedback.textContent = '';
+    fields[results.indexOf(false)].focus();
+    return;
+  }
+
+  const formData = new FormData(form);
+  submitButton.disabled = true;
+  fields.forEach((field) => { field.disabled = true; });
+  formFeedback.textContent = '메시지를 보내는 중입니다...';
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData
+    });
+    if (!response.ok) throw new Error('전송 실패');
     form.reset();
     fields.forEach((field) => field.removeAttribute('aria-invalid'));
     submitted = false;
-  } else {
-    formFeedback.textContent = '';
-    fields[results.indexOf(false)].focus();
+    formFeedback.textContent = '메시지를 보냈습니다. 감사합니다!';
+  } catch (error) {
+    formFeedback.textContent = '메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  } finally {
+    submitButton.disabled = false;
+    fields.forEach((field) => { field.disabled = false; });
   }
 });
