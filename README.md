@@ -10,7 +10,7 @@
 - 실제 결과 요약: [RESULTS.md](RESULTS.md)
 - 사용 기술: HTML5, CSS3, JavaScript ES6+, GitHub REST API, Formspree
 - 외부 라이브러리: 없음. Google Fonts와 Unsplash 이미지는 네트워크 리소스로 사용합니다.
-  실행 : https://lstldg77-gif.github.io/ai-sw1-1/
+- 실행 : https://lstldg77-gif.github.io/ai-sw1-1/
 
 
 ### 로컬 실행
